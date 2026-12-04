@@ -4,10 +4,10 @@
 
 ## Steps
 1. Gitea > avatar > Settings > Security: enable **Two-factor authentication** (use your authenticator app). Save the scratch code.
-2. On the MacBook:
+2. On the MacBook, make a dedicated key for Gitea (avoids clashing with older keys or forgotten passphrases):
    ```sh
-   ls ~/.ssh/id_ed25519.pub || ssh-keygen -t ed25519 -C "macbook"
-   pbcopy < ~/.ssh/id_ed25519.pub
+   ssh-keygen -t ed25519 -f ~/.ssh/gitea_ed25519 -C "macbook-gitea"
+   pbcopy < ~/.ssh/gitea_ed25519.pub
    ```
    Gitea > Settings > SSH / GPG Keys > Add Key, paste.
 3. In Gitea, create a private repo `test` with a README.
@@ -17,13 +17,16 @@
    cd test && echo "hello from the MacBook" >> README.md
    git commit -am "First push over SSH" && git push
    ```
-5. Optional, so you can type `git clone gitea:<user>/test.git`: add to `~/.ssh/config`
+5. So you can type `git clone gitea:<user>/test.git`, add to `~/.ssh/config`:
    ```
    Host gitea
      HostName <GITEA_DOMAIN>
      Port 222
      User git
+     IdentityFile ~/.ssh/gitea_ed25519
+     IdentitiesOnly yes
    ```
+   Check with `ssh -T gitea`; it should greet you by your Gitea username.
 
 ## Acceptance criteria
 - [ ] 2FA on.
