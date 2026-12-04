@@ -1,0 +1,28 @@
+# Home-lab changes on top of the official example.
+# Docker Compose merges this file automatically. Check the result with: docker compose config
+#
+# - Web UI binds to 127.0.0.1 only. Tailscale Serve is the only way in, and it adds HTTPS.
+# - Git over SSH on port 222.
+# - Passwords and the domain come from .env, never from this file.
+# - macOS has no /etc/timezone, so the volume list is replaced and TZ is set instead.
+
+services:
+  server:
+    environment:
+      - TZ=${TZ:-America/New_York}
+      - GITEA__database__PASSWD=${DB_PASSWORD:?set DB_PASSWORD in .env}
+      - GITEA__server__DOMAIN=${GITEA_DOMAIN:?set GITEA_DOMAIN in .env}
+      - GITEA__server__ROOT_URL=https://${GITEA_DOMAIN}/
+      - GITEA__server__SSH_DOMAIN=${GITEA_DOMAIN}
+      - GITEA__server__SSH_PORT=222
+      - GITEA__service__DISABLE_REGISTRATION=true
+      - GITEA__service__REQUIRE_SIGNIN_VIEW=true
+    volumes: !override
+      - ./gitea:/data
+    ports: !override
+      - "127.0.0.1:3000:3000"
+      - "222:22"
+
+  db:
+    environment:
+      - POSTGRES_PASSWORD=${DB_PASSWORD:?set DB_PASSWORD in .env}
