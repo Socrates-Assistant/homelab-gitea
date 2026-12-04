@@ -55,7 +55,7 @@ docker compose up -d
 tailscale serve --bg 3000        # HTTPS at https://<GITEA_DOMAIN>/
 ```
 
-Then open `https://<GITEA_DOMAIN>/` straight away and finish the setup page (database host is `db:5432`). Full walkthrough: [docs/tickets/](docs/tickets/).
+Then open `https://<GITEA_DOMAIN>/` straight away and finish the setup page (database host is `db:5432`). Full walkthrough with every problem hit: [docs/RUNBOOK.md](docs/RUNBOOK.md).
 
 Clone over SSH:
 
