@@ -21,12 +21,12 @@ I want my own Git server that I control, that an AI agent can work against with 
 - Store anything in this repo that only works on my machine (no personal paths, no tokens).
 
 ## Done means (testable)
-- [ ] From the iPad on cellular with Tailscale on, `https://<GITEA_DOMAIN>/` shows the Gitea sign-in page with a valid padlock.
+- [x] From the iPad on cellular with Tailscale on, `https://<GITEA_DOMAIN>/` shows the Gitea sign-in page with a valid padlock.
 - [ ] From a device on home Wi-Fi with Tailscale off, `http://<mac-mini-lan-ip>:3000` does not load.
 - [ ] Signed out, a private-browsing window sees only the sign-in page, and there is no "Register" link.
-- [ ] From the MacBook, `git clone ssh://git@<GITEA_DOMAIN>:222/<user>/test.git` works, and a push shows up in the web UI.
-- [ ] After restarting the Mac mini, Gitea comes back without me doing anything.
-- [ ] `./scripts/backup.sh` creates a dated folder with a non-empty `gitea-db.dump` and `gitea-data.tar.gz` that contains `app.ini`.
+- [x] From the MacBook, `git clone ssh://git@<GITEA_DOMAIN>:222/<user>/test.git` works, and a push shows up in the web UI.
+- [x] After restarting the Mac mini and logging in (FileVault), Gitea comes back without me doing anything.
+- [x] `./scripts/backup.sh` creates a dated folder with a non-empty `gitea-db.dump` and `gitea-data.tar.gz` that contains `app.ini`.
 - [ ] `git log -p` on the GitHub repo contains no real password, token or tailnet name.
 
 ## Open questions
